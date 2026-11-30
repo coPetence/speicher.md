@@ -11,6 +11,8 @@ const ALWAYS_REACHABLE_PREFIXES = [
   // Static assets and branding must load even before setup is complete
   '/-/static',
   '/-/brand',
+  '/favicon.ico',
+  '/favicon.png',
 
   // Health checks must never be redirected
   '/-/healthz',

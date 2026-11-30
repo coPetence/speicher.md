@@ -43,7 +43,7 @@ const CHROME = {
   brandWallpaperDarkUrl: null as string | null,
   brandWallpaperAllThemes: false,
   faviconUrl: '/favicon.ico',
-  faviconType: 'image/svg+xml',
+  faviconType: 'image/png',
   brandShowName: true,
   brandNameAlign: 'center' as const,
   attribution: true,
@@ -447,25 +447,16 @@ describe('the brand in the header', () => {
     expect(brandText(header('/handbook/introduction', undefined))).not.toMatch(/speicher/i);
   });
 
-  it('shows a neutral glyph when the instance has uploaded no logo', () => {
+  it('shows the Speicher mark when the instance has uploaded no logo', () => {
     const anchor = brandAnchor(header('/handbook/introduction', undefined));
     expect(anchor).toContain('class="spr-brand-mark"');
     expect(anchor).toContain('Acme Engineering Docs');
   });
 
-  it('draws that glyph inline, and asks nobody for it', () => {
-    const html = header('/handbook/introduction', undefined);
-    const mark = /<svg class="spr-brand-mark"[\s\S]*?<\/svg>/.exec(html)?.[0] ?? '';
-    expect(mark).not.toBe('');
-    expect(mark).not.toContain('<use');
-    expect(mark).not.toContain('src=');
-    expect(mark).toContain('stroke="currentColor"');
-    expect(mark).toContain('aria-hidden="true"');
-  });
-
-  it('is not this product’s mark either', () => {
-    expect(brandMark()).not.toMatch(/speicher/i);
-    expect(brandMark()).toContain('<svg');
+  it('loads that mark from /favicon.png as a decorative image', () => {
+    const mark = /<img class="spr-brand-mark"[^>]*>/.exec(brandMark())?.[0] ?? '';
+    expect(mark).toContain('src="/favicon.png"');
+    expect(mark).toContain('alt=""');
   });
 
   function brandOpenTag(html: string): string {
@@ -678,7 +669,7 @@ describe('the icon in the browser tab', () => {
   };
 
   it('is named on every page, so a browser needs no request to find it', () => {
-    expect(head({})).toMatch(/<link rel="icon" href="\/favicon\.ico" type="image\/svg\+xml"/);
+    expect(head({})).toMatch(/<link rel="icon" href="\/favicon\.ico" type="image\/png"/);
   });
 
   it('is the configured one under the name of its bytes, where there is one', () => {

@@ -5,7 +5,8 @@ import type { ResolvedCaller } from '../authz/caller';
 import type { ConfigService } from '../config/config.service';
 import type { ColourScheme } from '../config/palette';
 import { stylesheetUrl } from './assets.controller';
-import { DEFAULT_BRAND_ICON, renderInlineIcon } from './icons';
+import { renderDefaultBrandMarkImage } from './default-brand-mark';
+import { renderInlineIcon } from './icons';
 import { hasTemplateWallpapers, templateWallpaperUrls } from './template-wallpapers';
 import { NAV_WIDTH_COOKIE, THEME_COOKIE, navWidthTokens, readerScheme } from './views';
 import {
@@ -159,7 +160,7 @@ export function wallpaperTokens(
 }
 
 export function brandMark(): string {
-  return renderInlineIcon(DEFAULT_BRAND_ICON, 'spr-brand-mark');
+  return renderDefaultBrandMarkImage('spr-brand-mark');
 }
 
 export function searchIcon(): string {

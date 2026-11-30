@@ -94,22 +94,16 @@ if [ -t 1 ]; then
 fi
 
 BOLD="" RED="" GREEN="" YELLOW="" RESET="" ACCENT="" MUTED=""
-BANNER_COLORS=("" "" "" "" "" "")
 DEPTH=none
 if [ -t 1 ] && [ -z "${NO_COLOR:-}" ]; then DEPTH=$(color_depth); fi
 case "$DEPTH" in
   256)
     ACCENT=$'\033[38;5;32m'
     MUTED=$'\033[38;5;245m'
-    BANNER_COLORS=(
-      $'\033[38;5;62m' $'\033[38;5;68m' $'\033[38;5;32m'
-      $'\033[38;5;31m' $'\033[38;5;37m' $'\033[38;5;36m'
-    )
     ;;
   8)
     ACCENT=$'\033[36m'
     MUTED=$'\033[2m'
-    BANNER_COLORS=("$ACCENT" "$ACCENT" "$ACCENT" "$ACCENT" "$ACCENT" "$ACCENT")
     ;;
 esac
 if [ -n "$ACCENT" ]; then
@@ -153,7 +147,7 @@ banner() {
     printf '\n  %s%sSpeicher.md%s\n' "$BOLD" "$ACCENT" "$RESET"
     return
   fi
-  local i=0 line
+  local line
   local lines=(
     '███████╗██████╗ ███████╗██╗ ██████╗██╗  ██╗███████╗██████╗'
     '██╔════╝██╔══██╗██╔════╝██║██╔════╝██║  ██║██╔════╝██╔══██╗'
@@ -164,8 +158,7 @@ banner() {
   )
   printf '\n'
   for line in "${lines[@]}"; do
-    printf '  %s%s%s\n' "${BANNER_COLORS[i]}" "$line" "$RESET"
-    i=$((i + 1))
+    printf '  %s%s%s\n' "$BOLD" "$line" "$RESET"
   done
 }
 
