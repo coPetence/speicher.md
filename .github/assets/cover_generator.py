@@ -1,4 +1,4 @@
-# Usage: python3 cover_generator.py banner.svg docs-cover.svg
+# Usage: python3 cover_generator.py banner.svg docs-cover.svg [--without-banner]
 # Render the PNG afterwards with: rsvg-convert docs-cover.svg -o docs-cover.png
 import math
 import random
@@ -6,6 +6,7 @@ import re
 import sys
 
 banner_svg_path, output_svg_path = sys.argv[1], sys.argv[2]
+include_banner = "--without-banner" not in sys.argv[3:]
 
 COVER_WIDTH, COVER_HEIGHT = 1500, 800
 TERRAIN_SEED = 119
@@ -138,10 +139,21 @@ def sparkle_path(center_x, center_y, size):
 sparkles = [(170, 110, 20), (1330, 95, 13), (1395, 660, 24), (255, 700, 13), (1010, 720, 9), (575, 120, 9), (95, 470, 8), (1450, 330, 8)]
 sparkle_paths = "".join(sparkle_path(*sparkle) for sparkle in sparkles)
 
-with open(banner_svg_path, encoding="utf-8") as banner_file:
-    banner_path_data = dict(re.findall(r'<path class="([^"]+)" d="([^"]+)"', banner_file.read()))
+banner_layers = ""
+if include_banner:
+    with open(banner_svg_path, encoding="utf-8") as banner_file:
+        banner_path_data = dict(re.findall(r'<path class="([^"]+)" d="([^"]+)"', banner_file.read()))
+    banner_transform = f"translate({BANNER_TRANSLATE_X} {BANNER_TRANSLATE_Y}) scale({BANNER_SCALE})"
+    banner_layers = f"""  <g transform="{banner_transform}">
+    <rect x="-14" y="-14" width="718" height="148" rx="30" fill="#000" filter="url(#soften)"/>
+  </g>
+  <g fill="#fff" shape-rendering="crispEdges" transform="{banner_transform}">
+    <path d="{banner_path_data["shadow"]}"/>
+    <path d="{banner_path_data["blocks"]}"/>
+    <path stroke="#fff" stroke-width="2.5" stroke-linejoin="miter" d="{banner_path_data["tld"]}"/>
+  </g>
+"""
 
-banner_transform = f"translate({BANNER_TRANSLATE_X} {BANNER_TRANSLATE_Y}) scale({BANNER_SCALE})"
 lines = "\n".join(f'    <path d="{path}"/>' for path in contour_paths)
 
 svg = f"""<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {COVER_WIDTH} {COVER_HEIGHT}" width="{COVER_WIDTH}" height="{COVER_HEIGHT}">
@@ -159,15 +171,7 @@ svg = f"""<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {COVER_WIDTH} {CO
 {lines}
   </g>
   <path fill="#fff" d="{sparkle_paths}"/>
-  <g transform="{banner_transform}">
-    <rect x="-14" y="-14" width="718" height="148" rx="30" fill="#000" filter="url(#soften)"/>
-  </g>
-  <g fill="#fff" shape-rendering="crispEdges" transform="{banner_transform}">
-    <path d="{banner_path_data["shadow"]}"/>
-    <path d="{banner_path_data["blocks"]}"/>
-    <path stroke="#fff" stroke-width="2.5" stroke-linejoin="miter" d="{banner_path_data["tld"]}"/>
-  </g>
-</svg>
+{banner_layers}</svg>
 """
 
 with open(output_svg_path, "w", encoding="utf-8") as output_file:
