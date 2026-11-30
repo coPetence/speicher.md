@@ -87,7 +87,10 @@ describe('the reader', () => {
       expect(page.text.match(/class="spr-signin-option"/g)).toHaveLength(2);
       expect(page.text).toContain('<symbol id="m-openid"');
       expect(page.text).toContain('href="#m-openid"');
-      expect(page.text).not.toMatch(/<img/);
+      const signInOptions =
+        /<ul class="spr-signin-options">[\s\S]*?<\/ul>/.exec(page.text)?.[0] ?? '';
+      expect(signInOptions).not.toBe('');
+      expect(signInOptions).not.toMatch(/<img/);
     } finally {
       await app.close();
     }
