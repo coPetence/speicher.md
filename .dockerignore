@@ -6,6 +6,7 @@ plan
 var
 .git
 .github
+!.github/assets/favicon.png
 *.log
 .env
 .env.*

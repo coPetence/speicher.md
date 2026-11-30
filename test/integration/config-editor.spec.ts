@@ -18,6 +18,7 @@ import {
 import { PALETTE_KEYS } from '../../src/config/palette';
 import { loadInstanceConfig, loadInstanceConfigFromFile } from '../../src/config/parser';
 import { DEFAULT_TEMPLATE } from '../../src/content-reader/assets.controller';
+import { readDefaultBrandMarkBytes } from '../../src/content-reader/default-brand-mark';
 import { SECTION_EMPTY_ART, emptyStateArt } from '../../src/content-reader/empty-state';
 import { templatePalette } from '../../src/content-reader/template-palette';
 import { REDACTED } from '../../src/dashboard/configurator/config-form/redact';
@@ -3038,14 +3039,11 @@ describe('the logos page', () => {
   });
 
   describe('/favicon.ico', () => {
-    it('answers with the default mark before an icon is configured', async () => {
+    it('answers with the Speicher mark before an icon is configured', async () => {
       const served = await request(app.getHttpServer()).get('/favicon.ico').expect(200);
-      expect(served.headers['content-type']).toContain('image/svg+xml');
+      expect(served.headers['content-type']).toContain('image/png');
       expect(served.headers['cache-control']).toContain('max-age=3600');
-      // An SVG arrives as bytes rather than as text, being neither JSON nor HTML
-      const svg = Buffer.from(served.body).toString('utf8');
-      expect(svg).toContain('<svg');
-      expect(svg).not.toMatch(/<script/i);
+      expect(Buffer.from(served.body).equals(readDefaultBrandMarkBytes())).toBe(true);
     });
 
     it('answers with the configured icon once there is one', async () => {
@@ -3060,6 +3058,14 @@ describe('the logos page', () => {
       expect(Buffer.from(served.body).equals(pngSized(64, 64))).toBe(true);
       // Not immutable: the same path answers with other bytes after the next upload
       expect(served.headers['cache-control']).not.toContain('immutable');
+    });
+  });
+
+  describe('/favicon.png', () => {
+    it('answers with the Speicher mark, also once an icon is configured', async () => {
+      const served = await request(app.getHttpServer()).get('/favicon.png').expect(200);
+      expect(served.headers['content-type']).toContain('image/png');
+      expect(Buffer.from(served.body).equals(readDefaultBrandMarkBytes())).toBe(true);
     });
   });
 });

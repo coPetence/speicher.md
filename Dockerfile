@@ -21,6 +21,7 @@ COPY --from=build /app/node_modules ./node_modules
 COPY --from=build /app/dist ./dist
 COPY package.json ./
 COPY bin ./bin
+COPY .github/assets/favicon.png ./.github/assets/favicon.png
 
 ENV SPEICHER_MIRROR_ROOT=/var/lib/speicher/mirrors \
     SPEICHER_ASSET_PATH=/var/lib/speicher/assets

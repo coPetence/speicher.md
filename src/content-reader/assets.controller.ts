@@ -19,7 +19,7 @@ import { isProduction } from '../common/env';
 import { Logger, rootLogger } from '../common/logger';
 import { ConfigService } from '../config/config.service';
 import type { ColourScheme } from '../config/palette';
-import { DEFAULT_BRAND_ICON, renderIconDocument } from './icons';
+import { readDefaultBrandMarkBytes } from './default-brand-mark';
 
 /** First existing client build: the compiled server's sibling, else repo-root dist */
 export function clientDir(): string | undefined {
@@ -188,8 +188,6 @@ export class BrandController {
   }
 }
 
-let defaultIcon: Buffer | undefined;
-
 @Controller()
 export class FaviconController {
   constructor(private readonly config: ConfigService) {}
@@ -202,7 +200,11 @@ export class FaviconController {
       return;
     }
 
-    defaultIcon ??= Buffer.from(renderIconDocument(DEFAULT_BRAND_ICON), 'utf8');
-    sendBrandImage(res, 'image/svg+xml', defaultIcon, 'public, max-age=3600');
+    sendBrandImage(res, 'image/png', readDefaultBrandMarkBytes(), 'public, max-age=3600');
+  }
+
+  @Get('favicon.png')
+  serveDefaultBrandMark(@Res() res: Response): void {
+    sendBrandImage(res, 'image/png', readDefaultBrandMarkBytes(), 'public, max-age=3600');
   }
 }

@@ -294,7 +294,7 @@ export class ConfigService {
   }
 
   get faviconType(): string {
-    return this.brandIcon?.mediaType ?? 'image/svg+xml';
+    return this.brandIcon?.mediaType ?? 'image/png';
   }
 
   get autolinkExcludedDomains(): ReadonlySet<string> {

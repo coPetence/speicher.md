@@ -383,7 +383,7 @@ describe('the loader and the running config', () => {
     const config = new ConfigService(loadInstanceConfig(MINIMAL));
     expect(config.brandIcon).toBeNull();
     expect(config.faviconUrl).toBe('/favicon.ico');
-    expect(config.faviconType).toBe('image/svg+xml');
+    expect(config.faviconType).toBe('image/png');
   });
 
   it('refuses to load a configuration whose icon is not square', () => {
