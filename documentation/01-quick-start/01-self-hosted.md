@@ -26,4 +26,5 @@ When the script finishes, open [http://localhost:32168](http://localhost:32168) 
 Additional configuration options:
 
 - [Manual installation](04-self-hosted-manual.md): If you prefer to set up the instance without the installation script
+- [TrueNAS](05-self-hosted-truenas.md): If you run TrueNAS, install speicher.md from the TrueNAS app catalog
 - [Reverse proxy and TLS](../05-operations/04-reverse-proxy-and-tls.md): If you want to run the instance on a server with HTTPS

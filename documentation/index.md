@@ -8,7 +8,7 @@ speicher.md is a self-hosted documentation platform for sharing docs with people
 
 ## Get started
 
-1. [Self-host speicher.md](01-quick-start/01-self-hosted.md) with Docker Compose.
+1. [Self-host speicher.md](01-quick-start/01-self-hosted.md) with Docker Compose, or [on TrueNAS](01-quick-start/05-self-hosted-truenas.md).
 2. [Set up the instance](01-quick-start/02-setup-instance.md): claim it, add an identity provider and become its administrator.
 3. [Publish your first repository](01-quick-start/03-setup-repository.md).
 
